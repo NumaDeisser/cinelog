@@ -23,6 +23,11 @@ function checkFilm($data){
     if(!ctype_digit((string)$data['annee']) || $data['annee'] < 1888 || $data['annee'] > 2100){
         reply(400, ['error' => 'Année invalide']);
     }
+    if(!in_array($data['type'] ?? 'film', ['film', 'serie'], true)) reply(400, ['error' => 'Type invalide']);
+    if(!in_array($data['statut'] ?? 'vu', ['vu', 'a_voir'], true)) reply(400, ['error' => 'Statut invalide']);
+    if(!empty($data['affiche_url']) && !preg_match('#^https?://#', $data['affiche_url'])){
+        reply(400, ['error' => "L'adresse de l'affiche doit commencer par http"]);
+    }
     if(!FilmService::genreExists($data['genre_id'])) reply(400, ['error' => 'Genre inconnu']);
 }
 

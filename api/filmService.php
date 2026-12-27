@@ -6,7 +6,8 @@ class FilmService{
 
     //Requête commune : le film avec le nom de son genre
     private const SELECT_FILM = "
-        SELECT films.*, genres.nom AS genre
+        SELECT films.*, genres.nom AS genre,
+            (SELECT ROUND(AVG(note), 1) FROM critiques WHERE film_id = films.id) AS moyenne
         FROM films
         JOIN genres ON genres.id = films.genre_id
     ";
@@ -49,8 +50,8 @@ class FilmService{
     public static function add($data){
         $db = getDB();
         $tmp = $db->prepare("
-            INSERT INTO films (genre_id, titre, realisateur, annee, synopsis, affiche_url)
-            VALUES (?, ?, ?, ?, ?, ?)
+            INSERT INTO films (genre_id, titre, realisateur, annee, synopsis, affiche_url, type, statut)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         ");
         $tmp->execute(self::values($data));
         return $db->lastInsertId();
@@ -58,7 +59,7 @@ class FilmService{
 
     public static function update($id, $data){
         $tmp = getDB()->prepare("
-            UPDATE films SET genre_id=?, titre=?, realisateur=?, annee=?, synopsis=?, affiche_url=?
+            UPDATE films SET genre_id=?, titre=?, realisateur=?, annee=?, synopsis=?, affiche_url=?, type=?, statut=?
             WHERE id=?
         ");
         $tmp->execute([...self::values($data), $id]);
@@ -79,7 +80,9 @@ class FilmService{
     private static function values($data){
         return [
             $data['genre_id'], $data['titre'], $data['realisateur'], $data['annee'],
-            $data['synopsis'] ?? null, $data['affiche_url'] ?? null
+            //Un champ vide est enregistré comme NULL
+            ($data['synopsis'] ?? '') ?: null, ($data['affiche_url'] ?? '') ?: null,
+            $data['type'] ?? 'film', $data['statut'] ?? 'vu'
         ];
     }
 }
