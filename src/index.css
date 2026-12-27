@@ -1,0 +1,11 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #111318; color: #f2f2f2; }
+main { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+h1 { color: #ffc857; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.carte { background: #1d2028; border-radius: 12px; padding: 1rem; }
+.carte span { color: #ffc857; font-size: .85rem; }
+button, select { font: inherit; color: inherit; background: #1d2028; border: 1px solid #3a3f4b; border-radius: 8px; padding: .5rem .8rem; }
+select { margin-bottom: 1rem; }
+button { cursor: pointer; }
+button.carte { text-align: left; }
+article.carte { margin-bottom: .8rem; }
